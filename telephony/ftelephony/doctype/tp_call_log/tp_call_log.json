@@ -21,6 +21,7 @@
   "to",
   "type",
   "receiver",
+  "taken_by",
   "caller",
   "recording_url",
   "end_time",
@@ -41,7 +42,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Telephony Medium",
-   "options": "\nManual\nTwilio\nExotel",
+   "options": "\nManual\nTwilio\nExotel\nSIP",
    "read_only": 1
   },
   {
@@ -112,6 +113,15 @@
    "fieldtype": "Link",
    "label": "Call Received By",
    "options": "User"
+  },
+  {
+   "description": "Who took an incoming call: Nora, an agent, or the operator's own voicemail or forward.",
+   "fieldname": "taken_by",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Taken By",
+   "options": "\nNora\nAgent\nOperator",
+   "read_only": 1
   },
   {
    "depends_on": "eval:doc.type == 'Outgoing'",
@@ -187,7 +197,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-10-10 15:03:12.638731",
+ "modified": "2026-12-05 10:30:00.000000",
  "modified_by": "Administrator",
  "module": "FTelephony",
  "name": "TP Call Log",
