@@ -150,6 +150,7 @@
    "fieldname": "call_cost",
    "fieldtype": "Currency",
    "label": "Call Cost",
+   "permlevel": 1,
    "precision": "2",
    "read_only": 1
   },
@@ -158,6 +159,7 @@
    "fieldname": "call_cost_currency",
    "fieldtype": "Data",
    "label": "Currency",
+   "permlevel": 1,
    "read_only": 1
   },
   {
@@ -169,7 +171,8 @@
    "fieldname": "cost_calculated",
    "fieldtype": "Check",
    "hidden": 1,
-   "label": "Cost Calculated"
+   "label": "Cost Calculated",
+   "permlevel": 1
   },
   {
    "default": "0",
@@ -197,7 +200,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-05 10:30:00.000000",
+ "modified": "2026-12-05 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "FTelephony",
  "name": "TP Call Log",
@@ -239,6 +242,17 @@
    "role": "TP Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "TP Manager"
   }
  ],
  "row_format": "Dynamic",
