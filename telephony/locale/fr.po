@@ -1473,3 +1473,7 @@ msgstr "{0} n'est pas un numéro de téléphone du compte Twilio connecté."
 msgid "{0} is not a supported OTP channel. Use one of: {1}."
 msgstr "{0} n'est pas un canal OTP pris en charge. Utilisez l'un des suivants : {1}."
 
+#. Description of the 'Taken By' (Select) field in DocType 'TP Call Log'
+#: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:118
+msgid "Who took an incoming call: Nora, an agent, or the operator's own voicemail or forward."
+msgstr "Qui a pris l'appel entrant : Nora, un agent, ou la messagerie vocale ou le renvoi de l'opérateur."
