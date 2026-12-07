@@ -25,6 +25,13 @@
   "caller",
   "recording_url",
   "end_time",
+  "section_break_nora",
+  "ended_by",
+  "nora_trace_refused",
+  "nora_trace_until",
+  "column_break_nora",
+  "nora_summary",
+  "nora_transcript",
   "section_break_billing",
   "call_cost",
   "call_cost_currency",
@@ -141,6 +148,51 @@
    "label": "End Time"
   },
   {
+   "depends_on": "eval:doc.ended_by",
+   "fieldname": "section_break_nora",
+   "fieldtype": "Section Break",
+   "label": "Nora"
+  },
+  {
+   "description": "Who ended a call Nora took: the caller, Nora, or an error.",
+   "fieldname": "ended_by",
+   "fieldtype": "Select",
+   "label": "Hung Up By",
+   "options": "\nCaller\nNora\nError",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "description": "The caller did not want the call kept in writing: nothing of what was said is kept.",
+   "fieldname": "nora_trace_refused",
+   "fieldtype": "Check",
+   "label": "Caller Refused The Trace",
+   "read_only": 1
+  },
+  {
+   "description": "The day after which the text of the call is erased; the call stays in the log.",
+   "fieldname": "nora_trace_until",
+   "fieldtype": "Date",
+   "label": "Text Kept Until",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_nora",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "nora_summary",
+   "fieldtype": "Small Text",
+   "label": "Nora's Summary",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nora_transcript",
+   "fieldtype": "Long Text",
+   "label": "What Was Said",
+   "read_only": 1
+  },
+  {
    "collapsible": 1,
    "fieldname": "section_break_billing",
    "fieldtype": "Section Break",
@@ -200,7 +252,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-05 20:00:00.000000",
+ "modified": "2026-12-07 22:00:00.000000",
  "modified_by": "Administrator",
  "module": "FTelephony",
  "name": "TP Call Log",
