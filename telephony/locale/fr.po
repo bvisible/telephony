@@ -1477,3 +1477,44 @@ msgstr "{0} n'est pas un canal OTP pris en charge. Utilisez l'un des suivants : 
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:118
 msgid "Who took an incoming call: Nora, an agent, or the operator's own voicemail or forward."
 msgstr "Qui a pris l'appel entrant : Nora, un agent, ou la messagerie vocale ou le renvoi de l'opérateur."
+
+#. Label of a Check field in DocType 'TP Call Log'
+#: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:169
+msgid "Caller Refused The Trace"
+msgstr "L'appelant a refusé la trace écrite"
+
+#. Label of a Select field in DocType 'TP Call Log'
+#: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:160
+msgid "Hung Up By"
+msgstr "Raccroché par"
+
+#. Label of a Small Text field in DocType 'TP Call Log'
+#: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:186
+msgid "Nora's Summary"
+msgstr "Résumé de Nora"
+
+#. Label of a Date field in DocType 'TP Call Log'
+#: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:176
+msgid "Text Kept Until"
+msgstr "Texte conservé jusqu'au"
+
+#. Description of the 'Caller Refused The Trace' (Check) field in DocType 'TP
+#. Call Log'
+#: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:166
+msgid "The caller did not want the call kept in writing: nothing of what was said is kept."
+msgstr "L'appelant ne voulait pas que l'appel soit gardé par écrit : rien de ce qui a été dit n'est conservé."
+
+#. Description of the 'Text Kept Until' (Date) field in DocType 'TP Call Log'
+#: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:173
+msgid "The day after which the text of the call is erased; the call stays in the log."
+msgstr "Le texte de l'appel est effacé après ce jour ; l'appel reste dans le journal des appels."
+
+#. Label of a Long Text field in DocType 'TP Call Log'
+#: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:192
+msgid "What Was Said"
+msgstr "Transcription de l'appel"
+
+#. Description of the 'Hung Up By' (Select) field in DocType 'TP Call Log'
+#: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:157
+msgid "Who ended a call Nora took: the caller, Nora, or an error."
+msgstr "Qui a mis fin à un appel pris par Nora : l'appelant, Nora ou une erreur."
