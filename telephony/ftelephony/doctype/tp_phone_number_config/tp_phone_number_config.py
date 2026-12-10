@@ -110,14 +110,20 @@ class TPPhoneNumberConfig(Document):
 
 		from datetime import datetime
 
+		# //// Neoffice — get_time reads the hours below (see the note there)
+		from frappe.utils import get_time
+
 		now = datetime.now()
 		current_day = now.strftime("%A")  # Monday, Tuesday, etc.
 		current_time = now.time()
 
 		for hours in self.business_hours:
 			if hours.day_of_week == current_day:
-				start = datetime.strptime(hours.start_time, "%H:%M").time()
-				end = datetime.strptime(hours.end_time, "%H:%M").time()
+				# //// Neoffice — a Time field comes back from the database as a timedelta ("08:00:00" once serialised),
+				# and strptime(…, "%H:%M") raised TypeError on it: a number with business hours was never routed
+				# (the routing read failed and the call fell to the operator). get_time reads all of them.
+				start = get_time(hours.start_time)
+				end = get_time(hours.end_time)
 
 				if start <= current_time <= end:
 					return True
