@@ -30,3 +30,15 @@ Upstream `develop` validates the Twilio webhook signature in `telephony/twilio/a
 (`validate_twilio_request`, `get_request_url`, commits `f75cc11`, `af7b6ac`, `5e1c70c`) and refuses
 every request that does not verify. Ours has the same names and adds the Off / Observe / Enforce switch:
 keep ours, and take their test file `telephony/twilio/test_api.py` as a second check.
+
+### Merge record — upstream `develop`, 2026-12-11
+
+**BASE is now upstream `develop` at `99c0c3b2cbd70246ed33295ebe8548e2ddded17d`** (2026-11-17), merged on top of `9447577500a2` (2026-10-22): 3 upstream commits, one
+conflicting file (`pyproject.toml`). Measure the next merge with `git merge-tree --write-tree origin/version-15 upstream/develop`.
+
+| | |
+|---|---|
+| **Our `bleach` pin removed** | upstream now requires `bleach~=6.4.0`, the version our frappe imposes, so the marker that accepted both pins (\"drop when upstream allows 6.4\") is gone: the line is upstream's. |
+| **MariaDB 11.8 in the CI** | `.github/workflows/ci.yml` runs the tests against `mariadb:11.8`, as upstream does. |
+| **Marketplace workflow** | `.github/workflows/marketplace.yml` (added by upstream) opens a release PR in `frappe/marketplace` on a push to `develop` or by hand. Never pushed to `develop` here, and the fork has no `MARKETPLACE_PR_TOKEN`: inert. Kept as upstream's. |
+| **Migration** | none: no DocType, no patch. |
