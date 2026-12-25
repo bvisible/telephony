@@ -29,6 +29,9 @@ EXOTEL_TIMEOUT = 15  # //// Neoffice — seconds: a host that never answered hel
 # //// Neoffice — permission-check: ok Exotel webhook (guest): validate_request checks its key
 def handle_request(**kwargs):
     validate_request()
+    # //// Neoffice — upstream wrote the webhook key in clear in the Integration Request of every call: it comes in the
+    # query string, which frappe hands over with the call. It is checked above and goes no further.
+    kwargs.pop("key", None)
     if not is_integration_enabled():
         return
 
@@ -144,6 +147,7 @@ def make_a_call(  # //// Neoffice — the parameters are text, see above
                 "StatusCallbackEvents[0]": "terminal",
                 "StatusCallbackEvents[1]": "answered",
             },
+            auth=get_exotel_auth(),  # //// Neoffice — see get_exotel_auth
             timeout=EXOTEL_TIMEOUT,  # //// Neoffice — see EXOTEL_TIMEOUT
         )
         response.raise_for_status()
@@ -171,11 +175,18 @@ def make_a_call(  # //// Neoffice — the parameters are text, see above
     return call_details
 
 
+# //// Neoffice — upstream put the API key and its token in the address (`https://<key>:<token>@…`), and requests
+# repeats the address in the error of a refused call: both were readable in the logs. They go in the header, as
+# TP Exotel Settings already sends them to check the account.
+def get_exotel_auth():
+    settings = get_exotel_settings()
+    return requests.auth.HTTPBasicAuth(settings.api_key, settings.get_password("api_token"))
+
+
 def get_exotel_endpoint(action=None, version="v1"):
     settings = get_exotel_settings()
-    return "https://{api_key}:{api_token}@{subdomain}/{version}/Accounts/{sid}/{action}".format(
-        api_key=settings.api_key,
-        api_token=settings.get_password("api_token"),
+    # //// Neoffice — no key nor token in the address, see get_exotel_auth
+    return "https://{subdomain}/{version}/Accounts/{sid}/{action}".format(
         subdomain=settings.subdomain,
         version=version,
         sid=settings.account_sid,
@@ -185,7 +196,8 @@ def get_exotel_endpoint(action=None, version="v1"):
 
 def get_all_exophones():
     endpoint = get_exotel_endpoint("IncomingPhoneNumbers", "v2_beta")
-    response = requests.get(endpoint, timeout=EXOTEL_TIMEOUT)  # //// Neoffice — see EXOTEL_TIMEOUT
+    # //// Neoffice — see get_exotel_auth and EXOTEL_TIMEOUT
+    response = requests.get(endpoint, auth=get_exotel_auth(), timeout=EXOTEL_TIMEOUT)
     return [
         phone.get("friendly_name")
         for phone in response.json().get("incoming_phone_numbers", [])

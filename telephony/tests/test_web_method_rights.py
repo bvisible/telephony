@@ -386,6 +386,7 @@ class TestTelephonyWebMethodRights(FrappeTestCase):
         with (
             patch.object(exotel, "is_integration_enabled", return_value=True),
             patch.object(exotel, "get_exotel_endpoint", return_value="https://api.exotel.com/x"),
+            patch.object(exotel, "get_exotel_auth", return_value=None),
             patch.object(exotel, "get_all_exophones", return_value=["EXO1", "EXO2"]),
             patch.object(exotel, "get_status_updater_url", return_value="https://site.example.com/cb"),
             patch.object(exotel.requests, "post", return_value=response) as post,

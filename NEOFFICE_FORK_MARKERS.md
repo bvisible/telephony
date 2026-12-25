@@ -42,6 +42,8 @@ Upstream's own tests (`telephony/twilio/test_api.py`, `telephony/exotel/test_han
 | `telephony/exotel/handler.py` | present | `_check_outgoing_call\(from_number, caller_id, link_doctype, link_docname\)` | neoffice-maintenance#2296: upstream lets any signed-in account place a call billed to the company, between two numbers of its choice |
 | `telephony/exotel/handler.py` | present | `isinstance\(call_log_id, str\)` | neoffice-maintenance#2296: a list or a dict sent as the call id would be read as a filter |
 | `telephony/exotel/handler.py` | present | `quote\(webhook_verify_token` | the key goes whole in the callback URL, whatever its characters |
+| `telephony/exotel/handler.py` | present | `kwargs\.pop\("key", None\)` | the webhook key is checked, then dropped: upstream writes it in clear in the Integration Request of every call |
+| `telephony/exotel/handler.py` | absent | `api_token\}@` | the API key and its token go in the header: in the address, the error of a refused call repeats them in the logs |
 | `telephony/twilio/api.py` | present | `SIGNATURE_CHECK_DEFAULT = SIGNATURE_CHECK_ENFORCE` | neoffice-maintenance#893: an empty setting refuses an unsigned webhook |
 | `telephony/twilio/api.py` | absent | `(?m)^    args = frappe\._dict\(kwargs\)` | neoffice-maintenance#2296: a webhook reads the text fields Twilio posts (`_webhook_args`), never a list or a dict |
 
