@@ -22,6 +22,12 @@ SETTINGS = "TP Exotel Settings"
 WEBHOOK_KEY = "webhook-key-0123456789"
 API_KEY = "api-key-0123456789"
 API_TOKEN = "api-token-0123456789"
+CALL = {
+    "CallFrom": "+15550000000",
+    "To": "+15550000001",
+    "DialWhomNumber": "+15550000002",
+    "Status": "busy",
+}
 
 
 class TestExotelSecretsStayOutOfTheLogs(FrappeTestCase):
@@ -49,7 +55,7 @@ class TestExotelSecretsStayOutOfTheLogs(FrappeTestCase):
 
     def receive(self, sid, **call):
         """Play a webhook as Exotel sends it, and return the row it leaves in the request log."""
-        call = {"CallSid": sid, "CallFrom": "+15550000000", "Status": "busy", **call}
+        call = {"CallSid": sid, **CALL, **call}
         request = SimpleNamespace(
             args={"key": WEBHOOK_KEY}, headers={"Host": "site.example.com"}
         )
@@ -77,11 +83,7 @@ class TestExotelSecretsStayOutOfTheLogs(FrappeTestCase):
         # what the log is for is still there: the call itself
         self.assertEqual(
             json.loads(row.data),
-            {
-                "CallSid": "exotel-secret-1",
-                "CallFrom": "+15550000000",
-                "Status": "busy",
-            },
+            {"CallSid": "exotel-secret-1", **CALL},
         )
         self.assertTrue(frappe.db.exists("TP Call Log", {"id": "exotel-secret-1"}))
 
