@@ -53,4 +53,5 @@ jspm_packages/
 
 # Aider AI Chat
 .aider*
+# //// Neoffice — the working notes of a coding session stay on the machine that wrote them
 CLAUDE.md

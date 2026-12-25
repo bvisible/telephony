@@ -1,6 +1,5 @@
-# //// Neoffice — hmac: the webhook key compared in constant time; quote: the key put in a URL as data.
 import hmac
-from urllib.parse import quote
+from urllib.parse import quote  # //// Neoffice — see get_status_updater_url
 
 import bleach
 import frappe
@@ -25,8 +24,9 @@ EXOTEL_TIMEOUT = 15  # //// Neoffice — seconds: a host that never answered hel
 
 
 # Incoming Call
-# permission-check: ok Exotel webhook (guest): validate_request checks its key
-@frappe.whitelist(allow_guest=True)
+# nosemgrep: guest-whitelisted-method
+@frappe.whitelist(allow_guest=True, methods=["GET", "POST"], rate_limit=None)
+# //// Neoffice — permission-check: ok Exotel webhook (guest): validate_request checks its key
 def handle_request(**kwargs):
     validate_request()
     if not is_integration_enabled():
@@ -47,15 +47,19 @@ def handle_request(**kwargs):
             return
 
         call_payload = kwargs
+        call_log = get_call_log(call_payload)
+        agent = get_agent(call_payload)
 
-        # //// Neoffice — upstream sent every call, numbers and recording included, to every desk user (no room):
-        # it goes to the agents of the call now, and never with the webhook key (neoffice-maintenance#2296).
-        _publish_call_event(call_payload)
+        if call_agent := agent or get_call_log_agent(call_log):
+            frappe.publish_realtime(
+                "exotel_call", get_call_ui_payload(call_payload), user=call_agent
+            )
+
         status = call_payload.get("Status")
         if status == "free":
             return
 
-        if call_log := get_call_log(call_payload):
+        if call_log:
             update_call_log(call_payload, call_log=call_log)
         else:
             create_call_log(
@@ -64,7 +68,7 @@ def handle_request(**kwargs):
                 to_number=call_payload.get("DialWhomNumber"),
                 medium=call_payload.get("To"),
                 status=get_call_log_status(call_payload),
-                agent=call_payload.get("AgentEmail"),
+                agent=agent,
             )
     except Exception:
         request_log.status = "Failed"
@@ -189,14 +193,12 @@ def get_all_exophones():
 
 
 def get_status_updater_url():
-    from frappe.utils.data import get_url
+    from telephony.utils.site_url import get_site_url
 
-    # //// Neoffice — the token is a Password field now (patch encrypt_telephony_settings_secrets): read through
-    # get_password, which also returns a value the patch has not moved yet.
     webhook_verify_token = get_webhook_verify_token()
-    return get_url(
+    return get_site_url(
         # //// Neoffice — the key is quoted: a character of the URL syntax in it cut the URL short.
-        f"api/method/telephony.exotel.handler.handle_request?key={quote(webhook_verify_token or '', safe='')}"
+        f"/api/method/telephony.exotel.handler.handle_request?key={quote(webhook_verify_token or '', safe='')}"
     )
 
 
@@ -204,13 +206,18 @@ def get_exotel_settings():
     return frappe.get_single("TP Exotel Settings")
 
 
+def get_webhook_verify_token():
+    return get_exotel_settings().get_password(
+        "webhook_verify_token", raise_exception=False
+    )
+
+
 def validate_request():
     # workaround security since exotel does not support request signature
     # /api/method/<exotel-integration-method>?key=<exotel-webhook=verify-token>
-    # //// Neoffice — the token is read through get_password (a Password field now) and compared in constant time.
     webhook_verify_token = get_webhook_verify_token()
     key = frappe.request.args.get("key")
-    is_valid = bool(
+    is_valid = (
         key
         and webhook_verify_token
         and hmac.compare_digest(key.encode(), webhook_verify_token.encode())
@@ -218,11 +225,6 @@ def validate_request():
 
     if not is_valid:
         frappe.throw(_("Unauthorized request"), exc=frappe.PermissionError)
-
-
-# //// Neoffice — see validate_request.
-def get_webhook_verify_token() -> str | None:
-    return get_exotel_settings().get_password("webhook_verify_token", raise_exception=False)
 
 
 # //// Neoffice — see make_a_call.
@@ -248,31 +250,6 @@ def _check_outgoing_call(from_number, caller_id, link_doctype, link_docname) -> 
             link_doctype, "read", link_docname
         ):
             frappe.throw(_("Not permitted"), frappe.PermissionError)
-
-
-# //// Neoffice — see handle_request: the agents of the call, or the Exotel agents when the event names none.
-# A failure here is logged: it must not stop the call log below, as the plain broadcast never did.
-def _publish_call_event(call_payload) -> None:
-    try:
-        _publish_to_the_agents(call_payload)
-    except Exception:
-        frappe.log_error("Exotel call event not published", frappe.get_traceback())
-
-
-def _publish_to_the_agents(call_payload) -> None:
-    payload = {key: value for key, value in call_payload.items() if key != "key"}
-    users = {payload.get("AgentEmail")} - {None, ""}
-    call_id = payload.get("CallSid")
-    if not users and isinstance(call_id, str) and call_id:
-        users = set(
-            frappe.db.get_value("TP Call Log", call_id, ["caller", "receiver"]) or []
-        ) - {None, ""}
-    if not users:
-        users = set(
-            frappe.get_all("TP Telephony Agent", filters={"exotel": 1}, pluck="user")
-        ) - {None, ""}
-    for user in users:
-        frappe.publish_realtime("exotel_call", payload, user=user)  # nosemgrep
 
 
 @frappe.whitelist()
@@ -321,6 +298,49 @@ def get_call_log(call_payload):
     # //// Neoffice — the key of a call log is text: a list or a dict from a JSON body would be a filter.
     if isinstance(call_log_id, str) and frappe.db.exists("TP Call Log", call_log_id):
         return frappe.get_doc("TP Call Log", call_log_id)
+
+
+def get_agent(call_payload):
+    agent_email = call_payload.get("AgentEmail")
+    if agent_email and isinstance(agent_email, str):
+        return frappe.db.get_value(
+            "User",
+            {
+                "email": agent_email.strip().lower(),
+                "name": ("not in", frappe.STANDARD_USERS),
+            },
+        )
+
+
+def get_call_log_agent(call_log):
+    if call_log:
+        return call_log.receiver if call_log.type == "Incoming" else call_log.caller
+
+
+# The Exotel webhook fields that the call UI reads. The request also carries
+# the webhook verify token, so never send the whole payload to the browser.
+CALL_UI_FIELDS = (
+    "CallSid",
+    "AgentEmail",
+    "EventType",
+    "Direction",
+    "Status",
+    "CallType",
+    "DialCallStatus",
+    "DialCallDuration",
+    "From",
+    "CallFrom",
+    "To",
+    "Legs[0][Status]",
+    "Legs[1][Status]",
+    "Legs[0][OnCallDuration]",
+)
+
+
+def get_call_ui_payload(call_payload):
+    return {
+        field: call_payload[field] for field in CALL_UI_FIELDS if field in call_payload
+    }
 
 
 def get_call_log_status(call_payload, direction="inbound"):
@@ -375,8 +395,8 @@ def update_call_log(call_payload, status="Ringing", call_log=None):
             call_log.start_time = call_payload.get("StartTime")
             call_log.end_time = call_payload.get("EndTime")
 
-            if direction == "incoming" and call_payload.get("AgentEmail"):
-                call_log.receiver = call_payload.get("AgentEmail")
+            if direction == "incoming" and (agent := get_agent(call_payload)):
+                call_log.receiver = agent
 
             call_log.save(ignore_permissions=True)
             frappe.db.commit()  # nosemgrep

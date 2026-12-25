@@ -8,6 +8,7 @@ the call, the telephony manager, the user the call log names (neoffice-maintenan
 
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
+from urllib.parse import parse_qs, urlparse
 
 import frappe
 from frappe.tests.roles import as_role, make_persona
@@ -424,11 +425,38 @@ class TestTelephonyWebMethodRights(FrappeTestCase):
         frappe.local.request = None
 
     def test_an_exotel_call_event_goes_to_the_agent_of_the_call_only(self):
-        with patch.object(frappe, "publish_realtime") as publish:
-            exotel._publish_call_event({"CallSid": "EX1", "AgentEmail": AGENT, "CallFrom": "+4121", "key": "s"})
-        self.assertEqual(publish.call_count, 1)
-        self.assertEqual(publish.call_args.kwargs["user"], AGENT)
-        self.assertNotIn("key", publish.call_args.args[1])
+        # Played as Exotel plays it: a guest with the key. Neither the key nor the recording reaches the browser.
+        token = "exotel-webhook-key-0123456789"
+        frappe.db.set_single_value("TP Exotel Settings", "enabled", 1)
+        set_encrypted_password("TP Exotel Settings", "TP Exotel Settings", token, "webhook_verify_token")
+        frappe.local.request = frappe._dict(args={"key": token}, headers={})
+        try:
+            with as_role("Guest"), patch.object(frappe, "publish_realtime") as publish:
+                exotel.handle_request(
+                    key=token,
+                    CallSid="EXrights0002",
+                    AgentEmail=AGENT,
+                    CallFrom="+41215550000",
+                    Status="free",
+                    RecordingUrl="https://recordings.example.com/1",
+                )
+        finally:
+            frappe.local.request = None
+        events = [call for call in publish.call_args_list if call.args[0] == "exotel_call"]
+        self.assertEqual([event.kwargs.get("user") for event in events], [AGENT])
+        self.assertEqual(set(events[0].args[1]), {"CallSid", "AgentEmail", "CallFrom", "Status"})
+
+    def test_an_exotel_call_id_is_text_never_a_filter(self):
+        call = self.make_call_log("EXrights0003", telephony_medium="Exotel")
+        for call_id in (["like", "EXrights%"], {"name": ["like", "EXrights%"]}, None):
+            with self.subTest(call_id=call_id):
+                self.assertIsNone(exotel.get_call_log({"CallSid": call_id}))
+        self.assertEqual(exotel.get_call_log({"CallSid": call.name}).name, call.name)
+
+    def test_the_exotel_callback_url_carries_its_key_whole(self):
+        token = "a&b=c#d e"
+        set_encrypted_password("TP Exotel Settings", "TP Exotel Settings", token, "webhook_verify_token")
+        self.assertEqual(parse_qs(urlparse(exotel.get_status_updater_url()).query), {"key": [token]})
 
     def test_the_exotel_subdomain_is_an_exotel_api_host(self):
         settings = frappe.get_doc("TP Exotel Settings")

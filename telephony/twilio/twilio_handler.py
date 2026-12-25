@@ -4,11 +4,11 @@ from frappe.utils.password import get_decrypted_password
 from twilio.jwt.access_token import AccessToken
 from twilio.jwt.access_token.grants import VoiceGrant
 from twilio.rest import Client as TwilioClient
-from twilio.twiml.voice_response import Dial, VoiceResponse, Gather
+from twilio.twiml.voice_response import Dial, VoiceResponse
 
 from .utils import get_public_url, merge_dicts
 
-# Conference-based architecture for call transfer support
+# //// Neoffice — added: a call goes through a conference, so that it can be transferred
 from telephony.ftelephony.doctype.tp_call_conference.tp_call_conference import (
     generate_conference_name,
     get_active_conference_by_call_sid,
@@ -105,6 +105,7 @@ class Twilio:
     def get_call_info(self, call_sid):
         return self.twilio_client.calls(call_sid).fetch()
 
+    # //// Neoffice — added, down to remove_participant: the conference a call goes through (hold, transfer)
     def get_conference_status_callback_url(self):
         """URL for conference status callbacks."""
         url_path = "/api/method/telephony.twilio.api.handle_conference_status"
@@ -217,6 +218,7 @@ class IncomingCall:
         self.to_number = to_number
         self.meta = meta
 
+    # //// Neoffice — the routing set on the number comes first; upstream's process() is _process_legacy
     def process(self):
         """Process the incoming call
         * First check for routing configuration (TP Phone Number Config)
@@ -354,6 +356,7 @@ class IncomingCall:
 
         Creates conference and dials first agent. If not answered, callback dials next.
         """
+        # //// Neoffice — added, as every _ring_ and _handle_ method of this class: see process
         if not agents:
             return self._handle_no_agents(config)
 

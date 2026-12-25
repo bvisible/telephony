@@ -4,13 +4,14 @@ import frappe
 from frappe import _
 
 # //// Neoffice — the request signature check below (upstream develop checks it too, and refuses always).
-from frappe.utils import escape_html, get_host_name_from_request, get_url
+from frappe.utils import escape_html, get_host_name_from_request
 from twilio.request_validator import RequestValidator
 from werkzeug.wrappers import Response
 
 # //// Neoffice — the maintenance methods are the managers' (neoffice-maintenance#2296).
 from telephony.access import check_telephony_manager
 from telephony.utils import link_call_with_contact, link_call_with_doc
+from telephony.utils.site_url import get_site_url  # //// Neoffice — see get_request_urls
 
 from .twilio_handler import IncomingCall, Twilio, TwilioCallDetails
 
@@ -72,6 +73,7 @@ def _webhook_name() -> str:
     return request.path.rsplit(".", 1)[-1] if request else "unknown webhook"
 
 
+# //// Neoffice — added: why the signature of a request does not verify, see validate_twilio_request.
 def twilio_signature_mismatch(settings) -> str | None:
     """None when the request is signed for a URL it may have been sent to; otherwise why it is not."""
     auth_token = settings.enabled and settings.get_password("auth_token", raise_exception=False)
@@ -108,7 +110,7 @@ def get_request_urls() -> list[str]:
         bases.append(from_request)
         host = from_request.split("://", 1)[-1]
         bases.extend(f"{scheme}://{host}" for scheme in ("https", "http"))
-    bases.append(get_url().split(":8", 1)[0])
+    bases.append(get_site_url().split(":8", 1)[0])  # //// Neoffice — what get_public_url builds on
 
     urls = []
     for base in bases:
@@ -167,8 +169,9 @@ def generate_access_token():
     return {"token": token}
 
 
-# permission-check: ok Twilio webhook (guest): validate_twilio_request checks its signature
-@frappe.whitelist(allow_guest=True)
+# nosemgrep: guest-whitelisted-method
+@frappe.whitelist(allow_guest=True, methods=["POST"], rate_limit=None)
+# //// Neoffice — permission-check: ok Twilio webhook (guest): validate_twilio_request checks its signature
 def voice(**kwargs):
     """This is a webhook called by twilio to get instructions when the voice call request comes to twilio server."""
     validate_twilio_request("voice")  # //// Neoffice — see validate_twilio_request
@@ -199,15 +202,16 @@ def voice(**kwargs):
     return Response(resp.to_xml(), mimetype="text/xml")
 
 
-# permission-check: ok Twilio webhook (guest): validate_twilio_request checks its signature
-@frappe.whitelist(allow_guest=True)
+# nosemgrep: guest-whitelisted-method
+@frappe.whitelist(allow_guest=True, methods=["GET", "POST"], rate_limit=None)
+# //// Neoffice — permission-check: ok Twilio webhook (guest): validate_twilio_request checks its signature
 def twilio_incoming_call_handler(**kwargs):
     validate_twilio_request("twilio_incoming_call_handler")  # //// Neoffice — see validate_twilio_request
     args = _webhook_args(kwargs)  # //// Neoffice — text only, see _webhook_args
     call_details = TwilioCallDetails(args)
     create_call_log(call_details)
 
-    # Pass metadata to IncomingCall for conference tracking
+    # //// Neoffice — the call's metadata goes to IncomingCall: a conference is followed by its call id
     resp = IncomingCall(args.From, args.To, meta=dict(args)).process()
     return Response(resp.to_xml(), mimetype="text/xml")
 
@@ -252,7 +256,7 @@ def update_call_log(call_sid, status=None):
             call_log.start_time = get_datetime_from_timestamp(call_details.start_time)
             call_log.end_time = get_datetime_from_timestamp(call_details.end_time)
 
-            # Calculate call cost when call is completed
+            # //// Neoffice — added: what a completed call cost, see _calculate_call_cost
             if call_log.status == "Completed" and not call_log.cost_calculated:
                 _calculate_call_cost(call_log, call_details)
 
@@ -281,8 +285,9 @@ def update_call_log(call_sid, status=None):
     return
 
 
-# permission-check: ok Twilio webhook (guest): validate_twilio_request checks its signature
-@frappe.whitelist(allow_guest=True)
+# nosemgrep: guest-whitelisted-method
+@frappe.whitelist(allow_guest=True, methods=["POST"], rate_limit=None)
+# //// Neoffice — permission-check: ok Twilio webhook (guest): validate_twilio_request checks its signature
 def update_recording_info(**kwargs):
     validate_twilio_request("update_recording_info")  # //// Neoffice — see validate_twilio_request
     try:
@@ -298,8 +303,9 @@ def update_recording_info(**kwargs):
         frappe.log_error(title=_("Failed to capture Twilio recording"))
 
 
-# permission-check: ok Twilio webhook (guest): validate_twilio_request checks its signature
-@frappe.whitelist(allow_guest=True)
+# nosemgrep: guest-whitelisted-method
+@frappe.whitelist(allow_guest=True, methods=["POST"], rate_limit=None)
+# //// Neoffice — permission-check: ok Twilio webhook (guest): validate_twilio_request checks its signature
 def update_call_status_info(**kwargs):
     validate_twilio_request("update_call_status_info")  # //// Neoffice — see validate_twilio_request
     try:
