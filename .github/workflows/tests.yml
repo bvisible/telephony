@@ -1,20 +1,18 @@
+# //// Neoffice — on version-16 this file only lets a person, or the night, start the suite of version-15 (Frappe 15, `--ref version-15`):
+# GitHub starts by hand only what stands on the default branch. The suite of this branch is tests-16.yml. It goes when
+# version-15 takes no more pushes.
 # Fleet app tests: every direct push to version-15, every PR, and nightly.
 # Mechanics live in bvisible/neoffice-ci (public: reusable workflows must be public for public callers):
 # bench init on OUR frappe fork, deps, blocking build, run-tests, report to the
 # hub which opens/closes the repo's [CI] issue in bvisible/neoffice-maintenance.
 name: Tests
 on:
-  push:
-    branches: [version-15]
-  pull_request:
   workflow_dispatch:
     inputs:
       test_args:
         description: "Extra args for bench run-tests (e.g. --debug-records)"
         required: false
         default: ""
-  schedule:
-    - cron: "0 3 * * *"
 concurrency:
   group: tests-${{ github.ref }}
   # A push to version-15 no longer cuts the run before it: with several pushes within minutes of a long

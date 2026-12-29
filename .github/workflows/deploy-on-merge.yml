@@ -1,14 +1,14 @@
-# Merge on version-15 = deploy tonight. The merge is the HUMAN act of the
+# Merge on version-16 = deploy tonight. The merge is the HUMAN act of the
 # automation loop (agents only open PRs); this workflow tells the hub, which
 # merge-appends the app into the Nightly Deploy queue and comments the tracker
-# issue when the branch names one (agent/issue-N). Direct pushes to version-15
+# issue when the branch names one (agent/issue-N). Direct pushes to version-16
 # deploy through the same nightly queue but are queued by hand — this hook
 # only fires for merged PRs, where the merge click is the explicit decision.
 name: Deploy on merge
 on:
   pull_request:
     types: [closed]
-    branches: [version-15]
+    branches: [version-16]
 permissions:
   contents: read
 jobs:

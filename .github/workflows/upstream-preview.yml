@@ -1,3 +1,4 @@
+# //// Neoffice — by hand only on version-16: it measures the app on upstream's version-15, which we no longer follow.
 name: Upstream preview
 # Weekly measurement for the frappe/erpnext upgrade (tracker #138): the same CI
 # as tests.yml but the bench is initialised on UPSTREAM frappe/frappe and
@@ -5,8 +6,6 @@ name: Upstream preview
 # [CI amont] issue (key ci-upstream::) — never pollutes the normal [CI] issue.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "52 5 * * 1"
 jobs:
   preview:
     uses: bvisible/neoffice-ci/.github/workflows/frappe-app-ci.yml@main

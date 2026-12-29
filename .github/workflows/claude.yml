@@ -1,6 +1,6 @@
 # @claude on issues, PRs and comments of this app repo. Interactive mode: a
 # collaborator mentions @claude and it analyzes, implements on a branch and
-# opens a PR (agents never push to version-15 — fleet rule). Uses the owner's
+# opens a PR (agents never push to version-16 — fleet rule). Uses the owner's
 # Claude subscription (CLAUDE_CODE_OAUTH_TOKEN, official setup-token flow).
 name: Claude
 on:
