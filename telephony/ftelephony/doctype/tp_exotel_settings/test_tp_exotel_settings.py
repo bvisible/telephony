@@ -30,8 +30,17 @@ class IntegrationTestTPExotelSettings(IntegrationTestCase):
     def get_reader(self):
         if user := frappe.db.get_value("User", {"email": READER_EMAIL}):
             return user
+        # //// Neoffice — upstream: no `send_welcome_email`. Frappe's own sendmail sends
+        # //// that mail at once, even under test, and commits (our fork keeps it queued):
+        # //// the savepoint of setUp was gone and tearDown failed. To remove once
+        # //// upstream's test survives that commit.
         user = frappe.get_doc(
-            {"doctype": "User", "email": READER_EMAIL, "first_name": "Settings Reader"}
+            {
+                "doctype": "User",
+                "email": READER_EMAIL,
+                "first_name": "Settings Reader",
+                "send_welcome_email": 0,
+            }
         )
         return user.insert(ignore_permissions=True).name
 
