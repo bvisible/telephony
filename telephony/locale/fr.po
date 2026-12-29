@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Telephony VERSION\n"
 "Report-Msgid-Bugs-To: pratik@frappe.io\n"
-"POT-Creation-Date: 2026-12-09 03:41+0000\n"
+"POT-Creation-Date: 2026-12-29 11:27+0000\n"
 "PO-Revision-Date: 2026-05-12 16:22+0034\n"
 "Last-Translator: pratik@frappe.io\n"
 "Language: fr\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: telephony/twilio/api.py:619
+#: telephony/twilio/api.py:625
 #, python-brace-format
 msgid ""
 "\n"
@@ -89,12 +89,12 @@ msgstr "Actif"
 msgid "Agent"
 msgstr "Agent"
 
-#: telephony/twilio/api.py:409 telephony/twilio/api.py:450
-#: telephony/twilio/twilio_handler.py:596
+#: telephony/twilio/api.py:415 telephony/twilio/api.py:456
+#: telephony/twilio/twilio_handler.py:599
 msgid "Agent is unavailable to take the call, please call after some time."
 msgstr "L'agent n'est pas disponible pour prendre l'appel, veuillez rappeler plus tard."
 
-#: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.py:63
+#: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.py:64
 msgid "Agent priorities must be unique"
 msgstr "Les priorités des agents doivent être uniques"
 
@@ -115,9 +115,9 @@ msgstr "Agents vers lesquels acheminer les appels, par ordre de priorité"
 msgid "All"
 msgstr "Tous"
 
-#: telephony/twilio/api.py:400 telephony/twilio/api.py:484
-#: telephony/twilio/twilio_handler.py:550
-#: telephony/twilio/twilio_handler.py:557
+#: telephony/twilio/api.py:406 telephony/twilio/api.py:490
+#: telephony/twilio/twilio_handler.py:553
+#: telephony/twilio/twilio_handler.py:560
 msgid "All agents are currently busy. Please try again later."
 msgstr "Tous les agents sont actuellement occupés. Veuillez réessayer plus tard."
 
@@ -406,7 +406,7 @@ msgstr ""
 msgid "Exotel"
 msgstr "Exotel"
 
-#: telephony/exotel/handler.py:149
+#: telephony/exotel/handler.py:157
 msgid "Exotel Exception"
 msgstr "Exception Exotel"
 
@@ -415,11 +415,11 @@ msgstr "Exception Exotel"
 msgid "Exotel Number"
 msgstr "Numéro Exotel"
 
-#: telephony/exotel/handler.py:114
+#: telephony/exotel/handler.py:121
 msgid "Exotel Number Missing"
 msgstr "Numéro Exotel manquant"
 
-#: telephony/exotel/handler.py:119
+#: telephony/exotel/handler.py:126
 #, python-brace-format
 msgid "Exotel Number {0} is not valid"
 msgstr "Le numéro Exotel {0} n'est pas valide"
@@ -436,11 +436,11 @@ msgstr "Expire le"
 msgid "Failed"
 msgstr "Échoué"
 
-#: telephony/twilio/api.py:298
+#: telephony/twilio/api.py:303
 msgid "Failed to capture Twilio recording"
 msgstr "Échec de la capture de l'enregistrement Twilio"
 
-#: telephony/twilio/api.py:328
+#: telephony/twilio/api.py:334
 msgid "Failed to update Twilio call status"
 msgstr "Échec de la mise à jour du statut d'appel Twilio"
 
@@ -525,7 +525,7 @@ msgstr "Entrant"
 msgid "Initiated"
 msgstr "Initié"
 
-#: telephony/exotel/handler.py:95
+#: telephony/exotel/handler.py:102
 msgid "Integration Not Enabled"
 msgstr "Intégration non activée"
 
@@ -533,15 +533,15 @@ msgstr "Intégration non activée"
 msgid "Invalid Account SID or Auth Token."
 msgstr "SID de compte ou jeton d'authentification invalide."
 
-#: telephony/exotel/handler.py:120
+#: telephony/exotel/handler.py:127
 msgid "Invalid Exotel Number"
 msgstr "Numéro Exotel invalide"
 
-#: telephony/twilio/api.py:188
+#: telephony/twilio/api.py:191
 msgid "Invalid Twilio request"
 msgstr "Requête Twilio invalide"
 
-#: telephony/twilio/api.py:61
+#: telephony/twilio/api.py:62
 msgid "Invalid Twilio request signature"
 msgstr "Signature de requête Twilio invalide"
 
@@ -647,7 +647,7 @@ msgstr "Message"
 msgid "Mobile No."
 msgstr "N° Mobile."
 
-#: telephony/exotel/handler.py:126
+#: telephony/exotel/handler.py:133
 msgid "Mobile Number Missing"
 msgstr "Numéro de mobile manquant"
 
@@ -668,7 +668,7 @@ msgstr "Nom"
 msgid "New"
 msgstr "Nouveau"
 
-#: telephony/twilio/api.py:617
+#: telephony/twilio/api.py:623
 #, python-brace-format
 msgid "New Voicemail from {0}"
 msgstr "Nouveau message vocal de {0}"
@@ -683,7 +683,7 @@ msgstr "Sans réponse"
 msgid "No Answer Action"
 msgstr "Action si non-réponse"
 
-#: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.py:55
+#: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.py:56
 msgid "No routing agents configured. Calls to this number will go to voicemail."
 msgstr "Aucun agent d'acheminement configuré. Les appels vers ce numéro seront redirigés vers la messagerie vocale."
 
@@ -703,7 +703,7 @@ msgstr "Résumé de Nora"
 
 #: telephony/access.py:55 telephony/access.py:61 telephony/api.py:126
 #: telephony/api.py:134 telephony/api.py:143 telephony/api.py:192
-#: telephony/exotel/handler.py:238 telephony/exotel/handler.py:250
+#: telephony/exotel/handler.py:252 telephony/exotel/handler.py:264
 #: telephony/twilio/twilio_transfer.py:35
 msgid "Not permitted"
 msgstr ""
@@ -814,7 +814,7 @@ msgstr ""
 msgid "On Hold"
 msgstr "En attente"
 
-#: telephony/exotel/handler.py:243
+#: telephony/exotel/handler.py:257
 msgid "Only a telephony manager may place a call from another number"
 msgstr "Seul un responsable de la téléphonie peut passer un appel depuis un autre numéro"
 
@@ -869,7 +869,7 @@ msgstr "Numéro de téléphone"
 msgid "Phone numbers this agent can receive calls from. Configure ring delay per number."
 msgstr "Numéros de téléphone depuis lesquels cet agent peut recevoir des appels. Configurez le délai de sonnerie par numéro."
 
-#: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.py:68
+#: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.py:69
 msgid "Please configure business hours or disable the option"
 msgstr "Veuillez configurer les heures d'ouverture ou désactiver l'option"
 
@@ -889,12 +889,12 @@ msgstr "Veuillez d'abord activer et configurer les paramètres TP Twilio."
 msgid "Please enable and configure TP Twilio Settings to send SMS."
 msgstr "Veuillez activer et configurer les paramètres TP Twilio pour envoyer des SMS."
 
-#: telephony/twilio/twilio_handler.py:204
+#: telephony/twilio/twilio_handler.py:205
 msgid "Please enable twilio to proceed."
 msgstr "Veuillez activer Twilio pour continuer."
 
-#: telephony/twilio/api.py:386 telephony/twilio/api.py:470
-#: telephony/twilio/twilio_handler.py:572
+#: telephony/twilio/api.py:392 telephony/twilio/api.py:476
+#: telephony/twilio/twilio_handler.py:575
 msgid "Please leave a message after the tone."
 msgstr "Veuillez laisser un message après le signal sonore."
 
@@ -911,7 +911,7 @@ msgstr "Veuillez indiquer une adresse e-mail valide."
 msgid "Please provide a valid phone number."
 msgstr "Veuillez indiquer un numéro de téléphone valide."
 
-#: telephony/exotel/handler.py:95
+#: telephony/exotel/handler.py:102
 msgid "Please setup Exotel intergration"
 msgstr "Veuillez configurer l'intégration Exotel"
 
@@ -1268,7 +1268,7 @@ msgstr "Telephony User"
 msgid "Text Kept Until"
 msgstr "Texte conservé jusqu'au"
 
-#: telephony/twilio/api.py:578
+#: telephony/twilio/api.py:584
 msgid "Thank you. Goodbye."
 msgstr "Merci. Au revoir."
 
@@ -1399,7 +1399,7 @@ msgstr "Twilio signe chaque requête webhook. Appliquer refuse toute requête do
 msgid "Type"
 msgstr "Type"
 
-#: telephony/exotel/handler.py:220
+#: telephony/exotel/handler.py:239
 msgid "Unauthorized request"
 msgstr "Requête non autorisée"
 
@@ -1458,7 +1458,7 @@ msgstr "Messagerie vocale activée"
 msgid "Voicemail Greeting"
 msgstr "Message d'accueil"
 
-#: telephony/twilio/twilio_handler.py:532
+#: telephony/twilio/twilio_handler.py:535
 msgid "We are currently closed. Please call back during business hours."
 msgstr "Nous sommes actuellement fermés. Veuillez rappeler pendant nos heures d'ouverture."
 
@@ -1503,11 +1503,11 @@ msgstr "Qui a mis fin à un appel pris par Nora : l'appelant, Nora ou une erreu
 msgid "Who took an incoming call: Nora, an agent, or the operator's own voicemail or forward."
 msgstr "Qui a pris l'appel entrant : Nora, un agent, ou la messagerie vocale ou le renvoi de l'opérateur."
 
-#: telephony/exotel/handler.py:113
+#: telephony/exotel/handler.py:120
 msgid "You do not have Exotel Number set in your Telephony Agent"
 msgstr "Vous n'avez pas de numéro Exotel défini dans votre agent de téléphonie"
 
-#: telephony/exotel/handler.py:125
+#: telephony/exotel/handler.py:132
 msgid "You do not have mobile number set in your Telephony Agent"
 msgstr "Vous n'avez pas de numéro de mobile défini dans votre agent de téléphonie"
 
