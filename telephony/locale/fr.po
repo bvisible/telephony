@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Telephony VERSION\n"
 "Report-Msgid-Bugs-To: pratik@frappe.io\n"
-"POT-Creation-Date: 2026-12-29 11:27+0000\n"
+"POT-Creation-Date: 2026-12-30 11:03+0000\n"
 "PO-Revision-Date: 2026-05-12 16:22+0034\n"
 "Last-Translator: pratik@frappe.io\n"
 "Language: fr\n"
@@ -41,37 +41,37 @@ msgstr ""
 "            <p><a href=\"{recording_url}\">Écouter le message vocal</a></p>\n"
 "            "
 
-#. Label of a Data field in DocType 'TP Twilio Settings'
+#. Label of the app_name (Data) field in DocType 'TP Twilio Settings'
 #: telephony/ftelephony/doctype/tp_twilio_settings/tp_twilio_settings.json:121
 msgid " App Name"
 msgstr " Nom de l'application"
 
-#. Label of a Data field in DocType 'TP Exotel Settings'
-#. Label of a Data field in DocType 'TP Twilio Settings'
+#. Label of the api_key (Data) field in DocType 'TP Exotel Settings'
+#. Label of the api_key (Data) field in DocType 'TP Twilio Settings'
 #: telephony/ftelephony/doctype/tp_exotel_settings/tp_exotel_settings.json:80
 #: telephony/ftelephony/doctype/tp_twilio_settings/tp_twilio_settings.json:93
 msgid "API Key"
 msgstr "Clé API"
 
-#. Label of a Password field in DocType 'TP Twilio Settings'
+#. Label of the api_secret (Password) field in DocType 'TP Twilio Settings'
 #: telephony/ftelephony/doctype/tp_twilio_settings/tp_twilio_settings.json:113
 msgid "API Secret"
 msgstr "Secret API"
 
-#. Label of a Password field in DocType 'TP Exotel Settings'
+#. Label of the api_token (Password) field in DocType 'TP Exotel Settings'
 #: telephony/ftelephony/doctype/tp_exotel_settings/tp_exotel_settings.json:92
 msgid "API Token"
 msgstr "Jeton API"
 
-#. Label of a Data field in DocType 'TP Exotel Settings'
-#. Label of a Data field in DocType 'TP Twilio Settings'
+#. Label of the account_sid (Data) field in DocType 'TP Exotel Settings'
+#. Label of the account_sid (Data) field in DocType 'TP Twilio Settings'
 #: telephony/ftelephony/doctype/tp_exotel_settings/tp_exotel_settings.json:48
 #: telephony/ftelephony/doctype/tp_twilio_settings/tp_twilio_settings.json:69
 msgid "Account SID"
 msgstr "SID du compte"
 
 #. Option for the 'Status' (Select) field in DocType 'TP Call Conference'
-#. Label of a Check field in DocType 'TP Phone Number Config'
+#. Label of the is_active (Check) field in DocType 'TP Phone Number Config'
 #: telephony/ftelephony/doctype/tp_call_conference/tp_call_conference.json:47
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:64
 msgid "Active"
@@ -81,7 +81,7 @@ msgstr "Actif"
 # app ships (neoffice-maintenance#335)
 #. Option for the 'Taken By' (Select) field in DocType 'TP Call Log'
 #. Option for the 'Type' (Select) field in DocType 'TP Conference Participant'
-#. Label of a Link field in DocType 'TP Routing Agent'
+#. Label of the agent (Link) field in DocType 'TP Routing Agent'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:130
 #: telephony/ftelephony/doctype/tp_conference_participant/tp_conference_participant.json:34
 #: telephony/ftelephony/doctype/tp_routing_agent/tp_routing_agent.json:21
@@ -98,7 +98,8 @@ msgstr "L'agent n'est pas disponible pour prendre l'appel, veuillez rappeler plu
 msgid "Agent priorities must be unique"
 msgstr "Les priorités des agents doivent être uniques"
 
-#. Label of a Table field in DocType 'TP Phone Number Config'
+#. Label of the routing_agents (Table) field in DocType 'TP Phone Number
+#. Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:115
 msgid "Agents"
 msgstr "Agents"
@@ -126,43 +127,48 @@ msgstr "Tous les agents sont actuellement occupés. Veuillez réessayer plus tar
 msgid "Archived"
 msgstr "Archivé"
 
-#. Label of a Table field in DocType 'TP Telephony Agent'
+#. Label of the assigned_numbers (Table) field in DocType 'TP Telephony Agent'
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:98
 msgid "Assigned Numbers"
 msgstr "Numéros attribués"
 
-#. Label of a Section Break field in DocType 'TP Telephony Agent'
+#. Label of the section_break_assigned (Section Break) field in DocType 'TP
+#. Telephony Agent'
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:92
 msgid "Assigned Phone Numbers"
 msgstr "Numéros de téléphone attribués"
 
-#. Label of a Int field in DocType 'TP OTP'
+#. Label of the attempts (Int) field in DocType 'TP OTP'
 #: telephony/ftelephony/doctype/tp_otp/tp_otp.json:77
 msgid "Attempts"
 msgstr "Tentatives"
 
-#. Label of a Password field in DocType 'TP Twilio Settings'
+#. Label of the auth_token (Password) field in DocType 'TP Twilio Settings'
 #: telephony/ftelephony/doctype/tp_twilio_settings/tp_twilio_settings.json:81
 msgid "Auth Token"
 msgstr "Jeton d'authentification"
 
-#. Label of a Section Break field in DocType 'TP Telephony Agent'
+#. Label of the section_break_status (Section Break) field in DocType 'TP
+#. Telephony Agent'
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:67
 msgid "Availability"
 msgstr "Disponibilité"
 
-#. Label of a Check field in DocType 'TP Telephony Agent'
+#. Label of the is_available (Check) field in DocType 'TP Telephony Agent'
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:75
 msgid "Available"
 msgstr "Disponible"
 
-#. Label of a Section Break field in DocType 'TP Call Log'
+#. Label of the section_break_billing (Section Break) field in DocType 'TP Call
+#. Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:199
 msgid "Billing"
 msgstr "Facturation"
 
-#. Label of a Section Break field in DocType 'TP Phone Number Config'
-#. Label of a Table field in DocType 'TP Phone Number Config'
+#. Label of the section_break_hours (Section Break) field in DocType 'TP Phone
+#. Number Config'
+#. Label of the business_hours (Table) field in DocType 'TP Phone Number
+#. Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:122
 msgid "Business Hours"
 msgstr "Heures d'ouverture"
@@ -172,28 +178,30 @@ msgstr "Heures d'ouverture"
 msgid "Busy"
 msgstr "Occupé"
 
-#. Label of a Currency field in DocType 'TP Call Log'
+#. Label of the call_cost (Currency) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:204
 msgid "Call Cost"
 msgstr "Coût de l'appel"
 
-#. Label of a Section Break field in DocType 'TP Call Conference'
+#. Label of the section_break_numbers (Section Break) field in DocType 'TP Call
+#. Conference'
 #: telephony/ftelephony/doctype/tp_call_conference/tp_call_conference.json:75
 msgid "Call Information"
 msgstr "Informations sur l'appel"
 
-#. Label of a Link field in DocType 'TP Call Log'
+#. Label of the receiver (Link) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:121
 msgid "Call Received By"
 msgstr "Appel reçu par"
 
-#. Label of a Section Break field in DocType 'TP Phone Number Config'
+#. Label of the section_break_recording (Section Break) field in DocType 'TP
+#. Phone Number Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:196
 msgid "Call Recording"
 msgstr "Enregistrement des appels"
 
-#. Label of a Data field in DocType 'TP Conference Participant'
-#. Label of a Data field in DocType 'TP Voicemail'
+#. Label of the call_sid (Data) field in DocType 'TP Conference Participant'
+#. Label of the call_sid (Data) field in DocType 'TP Voicemail'
 #: telephony/ftelephony/doctype/tp_conference_participant/tp_conference_participant.json:26
 #: telephony/ftelephony/doctype/tp_voicemail/tp_voicemail.json:28
 msgid "Call SID"
@@ -204,12 +212,12 @@ msgstr "Call SID"
 msgid "Call duration in seconds"
 msgstr "Durée de l'appel en secondes"
 
-#. Label of a Data field in DocType 'TP Call Conference'
+#. Label of the called_number (Data) field in DocType 'TP Call Conference'
 #: telephony/ftelephony/doctype/tp_call_conference/tp_call_conference.json:92
 msgid "Called Number"
 msgstr "Numéro appelé"
 
-#. Label of a Link field in DocType 'TP Call Log'
+#. Label of the caller (Link) field in DocType 'TP Call Log'
 #. Option for the 'Hung Up By' (Select) field in DocType 'TP Call Log'
 #. Option for the 'Type' (Select) field in DocType 'TP Conference Participant'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:137
@@ -218,22 +226,24 @@ msgstr "Numéro appelé"
 msgid "Caller"
 msgstr "Appelant"
 
-#. Label of a Section Break field in DocType 'TP Voicemail'
+#. Label of the section_break_caller (Section Break) field in DocType 'TP
+#. Voicemail'
 #: telephony/ftelephony/doctype/tp_voicemail/tp_voicemail.json:47
 msgid "Caller Information"
 msgstr "Informations sur l'appelant"
 
-#. Label of a Data field in DocType 'TP Call Conference'
+#. Label of the caller_number (Data) field in DocType 'TP Call Conference'
 #: telephony/ftelephony/doctype/tp_call_conference/tp_call_conference.json:81
 msgid "Caller Number"
 msgstr "Numéro de l'appelant"
 
-#. Label of a Check field in DocType 'TP Call Log'
+#. Label of the nora_trace_refused (Check) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:169
 msgid "Caller Refused The Trace"
 msgstr "L'appelant a refusé la trace écrite"
 
-#. Label of a Check field in DocType 'TP Agent Phone Assignment'
+#. Label of the can_listen_recordings (Check) field in DocType 'TP Agent Phone
+#. Assignment'
 #: telephony/ftelephony/doctype/tp_agent_phone_assignment/tp_agent_phone_assignment.json:59
 msgid "Can Listen Recordings"
 msgstr "Peut écouter les enregistrements"
@@ -247,7 +257,7 @@ msgstr "Annulé"
 msgid "Cannot send an empty SMS."
 msgstr "Impossible d'envoyer un SMS vide."
 
-#. Label of a Select field in DocType 'TP OTP'
+#. Label of the channel (Select) field in DocType 'TP OTP'
 #: telephony/ftelephony/doctype/tp_otp/tp_otp.json:29
 msgid "Channel"
 msgstr ""
@@ -262,12 +272,12 @@ msgstr "Terminé"
 msgid "Computer"
 msgstr "Ordinateur"
 
-#. Label of a Data field in DocType 'TP Call Conference'
+#. Label of the conference_name (Data) field in DocType 'TP Call Conference'
 #: telephony/ftelephony/doctype/tp_call_conference/tp_call_conference.json:30
 msgid "Conference Name"
 msgstr "Nom de la conférence"
 
-#. Label of a Data field in DocType 'TP Call Conference'
+#. Label of the conference_sid (Data) field in DocType 'TP Call Conference'
 #: telephony/ftelephony/doctype/tp_call_conference/tp_call_conference.json:37
 msgid "Conference SID"
 msgstr "SID de la conférence"
@@ -278,7 +288,7 @@ msgstr "SID de la conférence"
 msgid "Connected"
 msgstr "Connecté"
 
-#. Label of a Check field in DocType 'TP Call Log'
+#. Label of the cost_calculated (Check) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:226
 msgid "Cost Calculated"
 msgstr "Coût calculé"
@@ -292,22 +302,22 @@ msgstr "Impossible de joindre Twilio pour confirmer {0}. Vérifiez les identifia
 msgid "Could not send the SMS. Please try again later."
 msgstr "Impossible d'envoyer le SMS. Veuillez réessayer plus tard."
 
-#. Label of a Datetime field in DocType 'TP Call Conference'
+#. Label of the created_at (Datetime) field in DocType 'TP Call Conference'
 #: telephony/ftelephony/doctype/tp_call_conference/tp_call_conference.json:63
 msgid "Created At"
 msgstr "Créé le"
 
-#. Label of a Data field in DocType 'TP Call Log'
+#. Label of the call_cost_currency (Data) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:213
 msgid "Currency"
 msgstr "Devise"
 
-#. Label of a Select field in DocType 'TP Business Hours'
+#. Label of the day_of_week (Select) field in DocType 'TP Business Hours'
 #: telephony/ftelephony/doctype/tp_business_hours/tp_business_hours.json:19
 msgid "Day"
 msgstr "Jour"
 
-#. Label of a Select field in DocType 'TP Telephony Agent'
+#. Label of the default_medium (Select) field in DocType 'TP Telephony Agent'
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:61
 msgid "Default Medium"
 msgstr "Moyen par défaut"
@@ -317,22 +327,23 @@ msgstr "Moyen par défaut"
 msgid "Delivered"
 msgstr ""
 
-#. Label of a Data field in DocType 'TP Call Log'
+#. Label of the devops_report_id (Data) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:240
 msgid "DevOps Report ID"
 msgstr "ID de rapport DevOps"
 
-#. Label of a Select field in DocType 'TP Telephony Agent'
+#. Label of the call_receiving_device (Select) field in DocType 'TP Telephony
+#. Agent'
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:124
 msgid "Device"
 msgstr "Appareil"
 
-#. Label of a Duration field in DocType 'TP Call Log'
+#. Label of the duration (Duration) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:85
 msgid "Duration"
 msgstr "Durée"
 
-#. Label of a Int field in DocType 'TP Voicemail'
+#. Label of the duration (Int) field in DocType 'TP Voicemail'
 #: telephony/ftelephony/doctype/tp_voicemail/tp_voicemail.json:87
 msgid "Duration (seconds)"
 msgstr "Durée (secondes)"
@@ -342,32 +353,32 @@ msgstr "Durée (secondes)"
 msgid "Email"
 msgstr ""
 
-#. Label of a Data field in DocType 'TP OTP Settings'
+#. Label of the email_otp_subject (Data) field in DocType 'TP OTP Settings'
 #: telephony/ftelephony/doctype/tp_otp_settings/tp_otp_settings.json:107
 msgid "Email OTP Subject"
 msgstr "Objet de l'OTP par e-mail"
 
-#. Label of a Check field in DocType 'TP OTP Settings'
+#. Label of the enable_email_otp (Check) field in DocType 'TP OTP Settings'
 #: telephony/ftelephony/doctype/tp_otp_settings/tp_otp_settings.json:39
 msgid "Enable Email OTP"
 msgstr "Activer l'OTP par e-mail"
 
-#. Label of a Check field in DocType 'TP OTP Settings'
+#. Label of the enabled (Check) field in DocType 'TP OTP Settings'
 #: telephony/ftelephony/doctype/tp_otp_settings/tp_otp_settings.json:32
 msgid "Enable SMS (Twilio)"
 msgstr "Activer les SMS (Twilio)"
 
-#. Label of a Check field in DocType 'TP Exotel Settings'
-#. Label of a Check field in DocType 'TP Routing Agent'
-#. Label of a Check field in DocType 'TP Twilio Settings'
+#. Label of the enabled (Check) field in DocType 'TP Exotel Settings'
+#. Label of the is_enabled (Check) field in DocType 'TP Routing Agent'
+#. Label of the enabled (Check) field in DocType 'TP Twilio Settings'
 #: telephony/ftelephony/doctype/tp_exotel_settings/tp_exotel_settings.json:26
 #: telephony/ftelephony/doctype/tp_routing_agent/tp_routing_agent.json:42
 #: telephony/ftelephony/doctype/tp_twilio_settings/tp_twilio_settings.json:37
 msgid "Enabled"
 msgstr "Activé"
 
-#. Label of a Time field in DocType 'TP Business Hours'
-#. Label of a Datetime field in DocType 'TP Call Log'
+#. Label of the end_time (Time) field in DocType 'TP Business Hours'
+#. Label of the end_time (Datetime) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_business_hours/tp_business_hours.json:40
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:148
 msgid "End Time"
@@ -378,7 +389,7 @@ msgstr "Heure de Fin"
 msgid "Ended"
 msgstr "Terminé"
 
-#. Label of a Datetime field in DocType 'TP Call Conference'
+#. Label of the ended_at (Datetime) field in DocType 'TP Call Conference'
 #: telephony/ftelephony/doctype/tp_call_conference/tp_call_conference.json:69
 msgid "Ended At"
 msgstr "Terminé le"
@@ -390,7 +401,7 @@ msgid "Enforce"
 msgstr "Appliquer"
 
 #. Option for the 'Hung Up By' (Select) field in DocType 'TP Call Log'
-#. Label of a Small Text field in DocType 'TP SMS Log'
+#. Label of the error (Small Text) field in DocType 'TP SMS Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:161
 #: telephony/ftelephony/doctype/tp_sms_log/tp_sms_log.json:96
 msgid "Error"
@@ -399,7 +410,7 @@ msgstr ""
 #. Option for the 'Telephony Medium' (Select) field in DocType 'TP Call Log'
 #. Option for the 'Default Medium' (Select) field in DocType 'TP Telephony
 #. Agent'
-#. Label of a Check field in DocType 'TP Telephony Agent'
+#. Label of the exotel (Check) field in DocType 'TP Telephony Agent'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:52
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:62
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:135
@@ -410,7 +421,7 @@ msgstr "Exotel"
 msgid "Exotel Exception"
 msgstr "Exception Exotel"
 
-#. Label of a Data field in DocType 'TP Telephony Agent'
+#. Label of the exotel_number (Data) field in DocType 'TP Telephony Agent'
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:141
 msgid "Exotel Number"
 msgstr "Numéro Exotel"
@@ -424,7 +435,7 @@ msgstr "Numéro Exotel manquant"
 msgid "Exotel Number {0} is not valid"
 msgstr "Le numéro Exotel {0} n'est pas valide"
 
-#. Label of a Datetime field in DocType 'TP OTP'
+#. Label of the expires_at (Datetime) field in DocType 'TP OTP'
 #: telephony/ftelephony/doctype/tp_otp/tp_otp.json:88
 msgid "Expires At"
 msgstr "Expire le"
@@ -455,19 +466,19 @@ msgstr "Transférer"
 msgid "Friday"
 msgstr "Vendredi"
 
-#. Label of a Data field in DocType 'TP Phone Number Config'
+#. Label of the friendly_name (Data) field in DocType 'TP Phone Number Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:53
 msgid "Friendly Name"
 msgstr "Nom convivial"
 
-#. Label of a Data field in DocType 'TP Call Log'
-#. Label of a Data field in DocType 'TP SMS Log'
+#. Label of the from (Data) field in DocType 'TP Call Log'
+#. Label of the from (Data) field in DocType 'TP SMS Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:70
 #: telephony/ftelephony/doctype/tp_sms_log/tp_sms_log.json:60
 msgid "From"
 msgstr "De"
 
-#. Label of a Data field in DocType 'TP Voicemail'
+#. Label of the from_number (Data) field in DocType 'TP Voicemail'
 #: telephony/ftelephony/doctype/tp_voicemail/tp_voicemail.json:53
 msgid "From Number"
 msgstr "Numéro d'origine"
@@ -486,7 +497,8 @@ msgstr ""
 msgid "Hangup"
 msgstr "Raccrocher"
 
-#. Label of a Datetime field in DocType 'TP Conference Participant'
+#. Label of the hold_start (Datetime) field in DocType 'TP Conference
+#. Participant'
 #: telephony/ftelephony/doctype/tp_conference_participant/tp_conference_participant.json:85
 msgid "Hold Start"
 msgstr "Début de la mise en attente"
@@ -497,14 +509,14 @@ msgstr "Début de la mise en attente"
 msgid "How to ring agents when a call comes in"
 msgstr "Comment faire sonner les agents lors d'un appel entrant"
 
-#. Label of a Select field in DocType 'TP Call Log'
+#. Label of the ended_by (Select) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:160
 msgid "Hung Up By"
 msgstr "Raccroché par"
 
 # no opinion on purpose: repeating the source erases the translation another
 # app ships (neoffice-maintenance#335)
-#. Label of a Data field in DocType 'TP Call Log'
+#. Label of the id (Data) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:62
 #, fuzzy
 msgid "ID"
@@ -553,17 +565,18 @@ msgstr "Identifiants invalides"
 msgid "Invalid subdomain"
 msgstr "Sous-domaine invalide"
 
-#. Label of a Check field in DocType 'TP Telephony Phone'
+#. Label of the is_primary (Check) field in DocType 'TP Telephony Phone'
 #: telephony/ftelephony/doctype/tp_telephony_phone/tp_telephony_phone.json:25
 msgid "Is Primary"
 msgstr "Est primaire"
 
-#. Label of a Check field in DocType 'TP OTP'
+#. Label of the is_verified (Check) field in DocType 'TP OTP'
 #: telephony/ftelephony/doctype/tp_otp/tp_otp.json:58
 msgid "Is Verified"
 msgstr "Est vérifié"
 
-#. Label of a Datetime field in DocType 'TP Conference Participant'
+#. Label of the joined_at (Datetime) field in DocType 'TP Conference
+#. Participant'
 #: telephony/ftelephony/doctype/tp_conference_participant/tp_conference_participant.json:73
 msgid "Joined At"
 msgstr "Rejoint le"
@@ -574,17 +587,18 @@ msgstr "Rejoint le"
 msgid "Left"
 msgstr "Gauche"
 
-#. Label of a Datetime field in DocType 'TP Conference Participant'
+#. Label of the left_at (Datetime) field in DocType 'TP Conference Participant'
 #: telephony/ftelephony/doctype/tp_conference_participant/tp_conference_participant.json:79
 msgid "Left At"
 msgstr "Quitté le"
 
-#. Label of a Section Break field in DocType 'TP Telephony Agent'
+#. Label of the section_break_riia (Section Break) field in DocType 'TP
+#. Telephony Agent'
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:105
 msgid "Legacy Configuration"
 msgstr "Configuration héritée"
 
-#. Label of a Table field in DocType 'TP Call Log'
+#. Label of the links (Table) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:249
 msgid "Links"
 msgstr "Liens"
@@ -609,7 +623,7 @@ msgstr "Un nombre plus petit = priorité plus élevée dans l'acheminement des a
 msgid "Manual"
 msgstr "Manuel"
 
-#. Label of a Int field in DocType 'TP Phone Number Config'
+#. Label of the max_ring_time (Int) field in DocType 'TP Phone Number Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:96
 msgid "Max Ring Time (s)"
 msgstr "Durée maximale de sonnerie (s)"
@@ -626,7 +640,7 @@ msgstr "Nombre maximal de SMS en texte brut qu'un client peut envoyer par heure 
 msgid "Maximum total ringing time before no-answer action"
 msgstr "Temps de sonnerie maximum avant action de non-réponse"
 
-#. Label of a Data field in DocType 'TP Call Log'
+#. Label of the medium (Data) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:90
 msgid "Medium"
 msgstr "Moyen"
@@ -635,14 +649,14 @@ msgstr "Moyen"
 #. Config'
 #. Option for the 'Outside Hours Action' (Select) field in DocType 'TP Phone
 #. Number Config'
-#. Label of a Small Text field in DocType 'TP SMS Log'
+#. Label of the message (Small Text) field in DocType 'TP SMS Log'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:104
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:143
 #: telephony/ftelephony/doctype/tp_sms_log/tp_sms_log.json:66
 msgid "Message"
 msgstr "Message"
 
-#. Label of a Data field in DocType 'TP Telephony Agent'
+#. Label of the mobile_no (Data) field in DocType 'TP Telephony Agent'
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:56
 msgid "Mobile No."
 msgstr "N° Mobile."
@@ -656,8 +670,9 @@ msgstr "Numéro de mobile manquant"
 msgid "Monday"
 msgstr "Lundi"
 
-#. Label of a Data field in DocType 'TP Agent Phone Assignment'
-#. Label of a Data field in DocType 'TP Routing Agent'
+#. Label of the friendly_name (Data) field in DocType 'TP Agent Phone
+#. Assignment'
+#. Label of the agent_name (Data) field in DocType 'TP Routing Agent'
 #: telephony/ftelephony/doctype/tp_agent_phone_assignment/tp_agent_phone_assignment.json:29
 #: telephony/ftelephony/doctype/tp_routing_agent/tp_routing_agent.json:30
 msgid "Name"
@@ -678,7 +693,8 @@ msgstr "Nouveau message vocal de {0}"
 msgid "No Answer"
 msgstr "Sans réponse"
 
-#. Label of a Select field in DocType 'TP Phone Number Config'
+#. Label of the no_answer_action (Select) field in DocType 'TP Phone Number
+#. Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:103
 msgid "No Answer Action"
 msgstr "Action si non-réponse"
@@ -688,7 +704,8 @@ msgid "No routing agents configured. Calls to this number will go to voicemail."
 msgstr "Aucun agent d'acheminement configuré. Les appels vers ce numéro seront redirigés vers la messagerie vocale."
 
 #. Option for the 'Taken By' (Select) field in DocType 'TP Call Log'
-#. Label of a Section Break field in DocType 'TP Call Log'
+#. Label of the section_break_nora (Section Break) field in DocType 'TP Call
+#. Log'
 #. Option for the 'Hung Up By' (Select) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:130
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:154
@@ -696,7 +713,7 @@ msgstr "Aucun agent d'acheminement configuré. Les appels vers ce numéro seront
 msgid "Nora"
 msgstr ""
 
-#. Label of a Small Text field in DocType 'TP Call Log'
+#. Label of the nora_summary (Small Text) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:186
 msgid "Nora's Summary"
 msgstr "Résumé de Nora"
@@ -708,17 +725,18 @@ msgstr "Résumé de Nora"
 msgid "Not permitted"
 msgstr ""
 
-#. Label of a Data field in DocType 'TP Phone Number Config'
+#. Label of the voicemail_email (Data) field in DocType 'TP Phone Number
+#. Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:182
 msgid "Notification Email"
 msgstr "Email de notification"
 
-#. Label of a Link field in DocType 'TP OTP'
+#. Label of the notification_log (Link) field in DocType 'TP OTP'
 #: telephony/ftelephony/doctype/tp_otp/tp_otp.json:101
 msgid "Notification Log"
 msgstr ""
 
-#. Label of a Data field in DocType 'TP Telephony Phone'
+#. Label of the number (Data) field in DocType 'TP Telephony Phone'
 #: telephony/ftelephony/doctype/tp_telephony_phone/tp_telephony_phone.json:17
 msgid "Number"
 msgstr "Numéro"
@@ -734,14 +752,15 @@ msgstr "Numéro"
 msgid "Number of incorrect attempts allowed before an OTP is invalidated."
 msgstr "Nombre de tentatives incorrectes autorisées avant l'invalidation d'un OTP."
 
-#. Label of a Section Break field in DocType 'TP OTP Settings'
+#. Label of the section_break_otp (Section Break) field in DocType 'TP OTP
+#. Settings'
 #. Option for the 'Purpose' (Select) field in DocType 'TP SMS Log'
 #: telephony/ftelephony/doctype/tp_otp_settings/tp_otp_settings.json:66
 #: telephony/ftelephony/doctype/tp_sms_log/tp_sms_log.json:31
 msgid "OTP"
 msgstr ""
 
-#. Label of a Int field in DocType 'TP OTP Settings'
+#. Label of the otp_expiry_in_seconds (Int) field in DocType 'TP OTP Settings'
 #: telephony/ftelephony/doctype/tp_otp_settings/tp_otp_settings.json:80
 msgid "OTP Expiry (In Seconds)"
 msgstr "Expiration de l'OTP (en secondes)"
@@ -750,12 +769,12 @@ msgstr "Expiration de l'OTP (en secondes)"
 msgid "OTP Expiry (in seconds) must be at least 1."
 msgstr "L'expiration de l'OTP (en secondes) doit être d'au moins 1."
 
-#. Label of a Data field in DocType 'TP OTP'
+#. Label of the otp_hash (Data) field in DocType 'TP OTP'
 #: telephony/ftelephony/doctype/tp_otp/tp_otp.json:69
 msgid "OTP Hash"
 msgstr "Hachage de l'OTP"
 
-#. Label of a Int field in DocType 'TP OTP Settings'
+#. Label of the otp_length (Int) field in DocType 'TP OTP Settings'
 #: telephony/ftelephony/doctype/tp_otp_settings/tp_otp_settings.json:72
 msgid "OTP Length"
 msgstr "Longueur de l'OTP"
@@ -765,7 +784,7 @@ msgstr "Longueur de l'OTP"
 msgid "OTP Length must be at least {0}."
 msgstr "La longueur de l'OTP doit être d'au moins {0}."
 
-#. Label of a Int field in DocType 'TP OTP Settings'
+#. Label of the otp_max_attempts (Int) field in DocType 'TP OTP Settings'
 #: telephony/ftelephony/doctype/tp_otp_settings/tp_otp_settings.json:92
 msgid "OTP Max Attempts"
 msgstr "Nombre maximal de tentatives OTP"
@@ -774,7 +793,8 @@ msgstr "Nombre maximal de tentatives OTP"
 msgid "OTP Max Attempts must be at least 1."
 msgstr "Le nombre maximal de tentatives OTP doit être d'au moins 1."
 
-#. Label of a Small Text field in DocType 'TP OTP Settings'
+#. Label of the otp_message_template (Small Text) field in DocType 'TP OTP
+#. Settings'
 #: telephony/ftelephony/doctype/tp_otp_settings/tp_otp_settings.json:100
 msgid "OTP Message Template"
 msgstr "Modèle de message OTP"
@@ -823,7 +843,7 @@ msgstr "Seul un responsable de la téléphonie peut passer un appel depuis un au
 msgid "Operator"
 msgstr ""
 
-#. Label of a Data field in DocType 'TP Call Conference'
+#. Label of the original_call_sid (Data) field in DocType 'TP Call Conference'
 #: telephony/ftelephony/doctype/tp_call_conference/tp_call_conference.json:56
 msgid "Original Call SID"
 msgstr "SID de l'appel d'origine"
@@ -833,18 +853,21 @@ msgstr "SID de l'appel d'origine"
 msgid "Outgoing"
 msgstr "Sortant"
 
-#. Label of a Select field in DocType 'TP Phone Number Config'
+#. Label of the outside_hours_action (Select) field in DocType 'TP Phone Number
+#. Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:142
 msgid "Outside Hours Action"
 msgstr "Action hors horaires"
 
-#. Label of a Small Text field in DocType 'TP Phone Number Config'
+#. Label of the outside_hours_message (Small Text) field in DocType 'TP Phone
+#. Number Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:153
 msgid "Outside Hours Message"
 msgstr "Message en dehors des heures d'ouverture"
 
-#. Label of a Section Break field in DocType 'TP Call Conference'
-#. Label of a Table field in DocType 'TP Call Conference'
+#. Label of the section_break_participants (Section Break) field in DocType 'TP
+#. Call Conference'
+#. Label of the participants (Table) field in DocType 'TP Call Conference'
 #: telephony/ftelephony/doctype/tp_call_conference/tp_call_conference.json:98
 msgid "Participants"
 msgstr "Les Participants"
@@ -854,9 +877,11 @@ msgstr "Les Participants"
 msgid "Phone"
 msgstr "Téléphone"
 
-#. Label of a Data field in DocType 'TP Agent Phone Assignment'
-#. Label of a Data field in DocType 'TP Conference Participant'
-#. Label of a Data field in DocType 'TP Phone Number Config'
+#. Label of the phone_number (Data) field in DocType 'TP Agent Phone
+#. Assignment'
+#. Label of the phone_number (Data) field in DocType 'TP Conference
+#. Participant'
+#. Label of the phone_number (Data) field in DocType 'TP Phone Number Config'
 #: telephony/ftelephony/doctype/tp_agent_phone_assignment/tp_agent_phone_assignment.json:22
 #: telephony/ftelephony/doctype/tp_conference_participant/tp_conference_participant.json:51
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:45
@@ -915,20 +940,20 @@ msgstr "Veuillez indiquer un numéro de téléphone valide."
 msgid "Please setup Exotel intergration"
 msgstr "Veuillez configurer l'intégration Exotel"
 
-#. Label of a Check field in DocType 'TP Agent Phone Assignment'
+#. Label of the is_primary (Check) field in DocType 'TP Agent Phone Assignment'
 #: telephony/ftelephony/doctype/tp_agent_phone_assignment/tp_agent_phone_assignment.json:40
 msgid "Primary"
 msgstr "Principal"
 
-#. Label of a Int field in DocType 'TP Routing Agent'
-#. Label of a Int field in DocType 'TP Telephony Agent'
+#. Label of the priority (Int) field in DocType 'TP Routing Agent'
+#. Label of the priority (Int) field in DocType 'TP Telephony Agent'
 #: telephony/ftelephony/doctype/tp_routing_agent/tp_routing_agent.json:50
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:86
 msgid "Priority"
 msgstr "Priorité"
 
-#. Label of a Data field in DocType 'TP OTP'
-#. Label of a Select field in DocType 'TP SMS Log'
+#. Label of the purpose (Data) field in DocType 'TP OTP'
+#. Label of the purpose (Select) field in DocType 'TP SMS Log'
 #: telephony/ftelephony/doctype/tp_otp/tp_otp.json:49
 #: telephony/ftelephony/doctype/tp_sms_log/tp_sms_log.json:30
 msgid "Purpose"
@@ -946,58 +971,61 @@ msgstr "Le motif ne peut pas dépasser {0} caractères."
 msgid "Queued"
 msgstr "Dans la file d'attente"
 
-#. Label of a Data field in DocType 'TP OTP'
+#. Label of the recipient (Data) field in DocType 'TP OTP'
 #: telephony/ftelephony/doctype/tp_otp/tp_otp.json:38
 msgid "Recipient"
 msgstr ""
 
-#. Label of a Check field in DocType 'TP Phone Number Config'
-#. Label of a Check field in DocType 'TP Twilio Settings'
+#. Label of the recording_enabled (Check) field in DocType 'TP Phone Number
+#. Config'
+#. Label of the record_calls (Check) field in DocType 'TP Twilio Settings'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:202
 #: telephony/ftelephony/doctype/tp_twilio_settings/tp_twilio_settings.json:48
 msgid "Record Calls"
 msgstr "Enregistrer les appels"
 
-#. Label of a Check field in DocType 'TP Exotel Settings'
+#. Label of the record_call (Check) field in DocType 'TP Exotel Settings'
 #: telephony/ftelephony/doctype/tp_exotel_settings/tp_exotel_settings.json:37
 msgid "Record Outgoing Calls"
 msgstr "Enregistrer les appels sortants"
 
-#. Label of a Section Break field in DocType 'TP Voicemail'
+#. Label of the section_break_recording (Section Break) field in DocType 'TP
+#. Voicemail'
 #: telephony/ftelephony/doctype/tp_voicemail/tp_voicemail.json:70
 msgid "Recording"
 msgstr "Enregistrement"
 
-#. Label of a Select field in DocType 'TP Phone Number Config'
+#. Label of the recording_channels (Select) field in DocType 'TP Phone Number
+#. Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:210
 msgid "Recording Mode"
 msgstr "Mode d'enregistrement"
 
-#. Label of a Data field in DocType 'TP Call Log'
-#. Label of a Data field in DocType 'TP Voicemail'
+#. Label of the recording_url (Data) field in DocType 'TP Call Log'
+#. Label of the recording_url (Data) field in DocType 'TP Voicemail'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:143
 #: telephony/ftelephony/doctype/tp_voicemail/tp_voicemail.json:75
 msgid "Recording URL"
 msgstr "URL d'enregistrement"
 
-#. Label of a Check field in DocType 'TP Call Log'
+#. Label of the reported_to_devops (Check) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:234
 msgid "Reported to DevOps"
 msgstr "Signalé à DevOps"
 
-#. Label of a Int field in DocType 'TP Agent Phone Assignment'
-#. Label of a Int field in DocType 'TP Routing Agent'
+#. Label of the ring_delay (Int) field in DocType 'TP Agent Phone Assignment'
+#. Label of the ring_delay (Int) field in DocType 'TP Routing Agent'
 #: telephony/ftelephony/doctype/tp_agent_phone_assignment/tp_agent_phone_assignment.json:48
 #: telephony/ftelephony/doctype/tp_routing_agent/tp_routing_agent.json:58
 msgid "Ring Delay (s)"
 msgstr "Délai (s)"
 
-#. Label of a Select field in DocType 'TP Phone Number Config'
+#. Label of the ring_mode (Select) field in DocType 'TP Phone Number Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:77
 msgid "Ring Mode"
 msgstr "Mode de sonnerie"
 
-#. Label of a Int field in DocType 'TP Phone Number Config'
+#. Label of the ring_timeout (Int) field in DocType 'TP Phone Number Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:85
 msgid "Ring Timeout (s)"
 msgstr "Délai d'expiration de la sonnerie (s)"
@@ -1016,12 +1044,14 @@ msgstr "Sonnerie"
 msgid "Round Robin"
 msgstr "Tourniquet"
 
-#. Label of a Section Break field in DocType 'TP Phone Number Config'
+#. Label of the section_break_agents (Section Break) field in DocType 'TP Phone
+#. Number Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:109
 msgid "Routing Agents"
 msgstr "Agents de routage"
 
-#. Label of a Section Break field in DocType 'TP Phone Number Config'
+#. Label of the section_break_routing (Section Break) field in DocType 'TP
+#. Phone Number Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:69
 msgid "Routing Configuration"
 msgstr "Configuration du routage"
@@ -1036,7 +1066,7 @@ msgstr ""
 msgid "SMS"
 msgstr ""
 
-#. Label of a Data field in DocType 'TP OTP Settings'
+#. Label of the sms_from_number (Data) field in DocType 'TP OTP Settings'
 #: telephony/ftelephony/doctype/tp_otp_settings/tp_otp_settings.json:50
 msgid "SMS From Number"
 msgstr "Numéro d'expéditeur SMS"
@@ -1064,7 +1094,8 @@ msgstr "Secondes à attendre avant de faire sonner cet agent (pour le mode séqu
 msgid "Seconds to wait before ringing this agent for this number"
 msgstr "Secondes à attendre avant de faire sonner cet agent pour ce numéro"
 
-#. Label of a Int field in DocType 'TP OTP Settings'
+#. Label of the send_sms_rate_limit_per_hour (Int) field in DocType 'TP OTP
+#. Settings'
 #: telephony/ftelephony/doctype/tp_otp_settings/tp_otp_settings.json:59
 msgid "Send SMS Rate Limit (per hour)"
 msgstr "Limite d'envoi de SMS (par heure)"
@@ -1086,12 +1117,12 @@ msgstr "Envoie des OTP par e-mail via le compte de messagerie sortant configuré
 msgid "Sent"
 msgstr ""
 
-#. Label of a Datetime field in DocType 'TP SMS Log'
+#. Label of the sent_at (Datetime) field in DocType 'TP SMS Log'
 #: telephony/ftelephony/doctype/tp_sms_log/tp_sms_log.json:90
 msgid "Sent At"
 msgstr "Envoyé le"
 
-#. Label of a Link field in DocType 'TP SMS Log'
+#. Label of the sent_by (Link) field in DocType 'TP SMS Log'
 #: telephony/ftelephony/doctype/tp_sms_log/tp_sms_log.json:83
 msgid "Sent By"
 msgstr "Envoyé par"
@@ -1108,19 +1139,20 @@ msgstr "Séquentiel"
 msgid "Simultaneous"
 msgstr "Simultané"
 
-#. Label of a Time field in DocType 'TP Business Hours'
-#. Label of a Datetime field in DocType 'TP Call Log'
+#. Label of the start_time (Time) field in DocType 'TP Business Hours'
+#. Label of the start_time (Datetime) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_business_hours/tp_business_hours.json:32
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:95
 msgid "Start Time"
 msgstr "Heure de début"
 
-#. Label of a Select field in DocType 'TP Call Conference'
-#. Label of a Select field in DocType 'TP Call Log'
-#. Label of a Section Break field in DocType 'TP Conference Participant'
-#. Label of a Select field in DocType 'TP Conference Participant'
-#. Label of a Select field in DocType 'TP SMS Log'
-#. Label of a Select field in DocType 'TP Voicemail'
+#. Label of the status (Select) field in DocType 'TP Call Conference'
+#. Label of the status (Select) field in DocType 'TP Call Log'
+#. Label of the section_break_status (Section Break) field in DocType 'TP
+#. Conference Participant'
+#. Label of the status (Select) field in DocType 'TP Conference Participant'
+#. Label of the status (Select) field in DocType 'TP SMS Log'
+#. Label of the status (Select) field in DocType 'TP Voicemail'
 #: telephony/ftelephony/doctype/tp_call_conference/tp_call_conference.json:46
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:76
 #: telephony/ftelephony/doctype/tp_conference_participant/tp_conference_participant.json:56
@@ -1129,7 +1161,7 @@ msgstr "Heure de début"
 msgid "Status"
 msgstr "Statut"
 
-#. Label of a Data field in DocType 'TP Exotel Settings'
+#. Label of the subdomain (Data) field in DocType 'TP Exotel Settings'
 #: telephony/ftelephony/doctype/tp_exotel_settings/tp_exotel_settings.json:55
 msgid "Subdomain"
 msgstr "Sous-domaine"
@@ -1247,12 +1279,12 @@ msgstr "TP Twilio Settings"
 msgid "TP Voicemail"
 msgstr "TP Voicemail"
 
-#. Label of a Select field in DocType 'TP Call Log'
+#. Label of the taken_by (Select) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:129
 msgid "Taken By"
 msgstr "Pris par"
 
-#. Label of a Select field in DocType 'TP Call Log'
+#. Label of the telephony_medium (Select) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:51
 msgid "Telephony Medium"
 msgstr "Moyen de téléphonie"
@@ -1263,7 +1295,7 @@ msgstr "Moyen de téléphonie"
 msgid "Telephony User"
 msgstr "Telephony User"
 
-#. Label of a Date field in DocType 'TP Call Log'
+#. Label of the nora_trace_until (Date) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:176
 msgid "Text Kept Until"
 msgstr "Texte conservé jusqu'au"
@@ -1298,14 +1330,14 @@ msgstr "Jeudi"
 msgid "Time in seconds before a generated OTP expires."
 msgstr "Durée en secondes avant l'expiration d'un code OTP généré."
 
-#. Label of a Data field in DocType 'TP Call Log'
-#. Label of a Data field in DocType 'TP SMS Log'
+#. Label of the to (Data) field in DocType 'TP Call Log'
+#. Label of the to (Data) field in DocType 'TP SMS Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:106
 #: telephony/ftelephony/doctype/tp_sms_log/tp_sms_log.json:52
 msgid "To"
 msgstr "Vers"
 
-#. Label of a Data field in DocType 'TP Voicemail'
+#. Label of the to_number (Data) field in DocType 'TP Voicemail'
 #: telephony/ftelephony/doctype/tp_voicemail/tp_voicemail.json:64
 msgid "To Number"
 msgstr "Vers le numéro"
@@ -1314,13 +1346,15 @@ msgstr "Vers le numéro"
 msgid "Too many incorrect attempts. Please try again later."
 msgstr "Trop de tentatives incorrectes. Veuillez réessayer plus tard."
 
-#. Label of a Check field in DocType 'TP Phone Number Config'
+#. Label of the voicemail_transcribe (Check) field in DocType 'TP Phone Number
+#. Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:190
 msgid "Transcribe Voicemail"
 msgstr "Transcrire les messages vocaux"
 
-#. Label of a Section Break field in DocType 'TP Voicemail'
-#. Label of a Small Text field in DocType 'TP Voicemail'
+#. Label of the section_break_transcription (Section Break) field in DocType
+#. 'TP Voicemail'
+#. Label of the transcription (Small Text) field in DocType 'TP Voicemail'
 #: telephony/ftelephony/doctype/tp_voicemail/tp_voicemail.json:94
 msgid "Transcription"
 msgstr "Transcription"
@@ -1335,7 +1369,8 @@ msgstr "Cible de transfert"
 msgid "Transferring"
 msgstr "Transfert en cours"
 
-#. Label of a Check field in DocType 'TP Phone Number Config'
+#. Label of the recording_trim_silence (Check) field in DocType 'TP Phone
+#. Number Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:222
 msgid "Trim Silence"
 msgstr "Supprimer les silences"
@@ -1345,7 +1380,7 @@ msgstr "Supprimer les silences"
 msgid "Tuesday"
 msgstr "Mardi"
 
-#. Label of a Data field in DocType 'TP Twilio Settings'
+#. Label of the twiml_sid (Data) field in DocType 'TP Twilio Settings'
 #: telephony/ftelephony/doctype/tp_twilio_settings/tp_twilio_settings.json:101
 msgid "TwiML SID"
 msgstr "SID TwiML"
@@ -1353,7 +1388,7 @@ msgstr "SID TwiML"
 #. Option for the 'Telephony Medium' (Select) field in DocType 'TP Call Log'
 #. Option for the 'Default Medium' (Select) field in DocType 'TP Telephony
 #. Agent'
-#. Label of a Check field in DocType 'TP Telephony Agent'
+#. Label of the twilio (Check) field in DocType 'TP Telephony Agent'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:52
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:62
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:111
@@ -1365,17 +1400,17 @@ msgstr "Twilio"
 msgid "Twilio API credential creation error."
 msgstr "Erreur de création des identifiants API Twilio."
 
-#. Label of a Data field in DocType 'TP Twilio Settings'
+#. Label of the twilio_apps (Data) field in DocType 'TP Twilio Settings'
 #: telephony/ftelephony/doctype/tp_twilio_settings/tp_twilio_settings.json:131
 msgid "Twilio Apps"
 msgstr "Applications Twilio"
 
-#. Label of a Data field in DocType 'TP Telephony Agent'
+#. Label of the twilio_number (Data) field in DocType 'TP Telephony Agent'
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:117
 msgid "Twilio Number"
 msgstr "Numéro Twilio"
 
-#. Label of a Data field in DocType 'TP SMS Log'
+#. Label of the sid (Data) field in DocType 'TP SMS Log'
 #: telephony/ftelephony/doctype/tp_sms_log/tp_sms_log.json:77
 msgid "Twilio SID"
 msgstr ""
@@ -1392,8 +1427,9 @@ msgstr "Numéro de téléphone Twilio (avec indicatif pays) à partir duquel les
 msgid "Twilio signs every webhook request. Enforce refuses a request that does not verify, and is the default. Observe serves it and records it in the Error Log, to find a wrong webhook URL with a real call."
 msgstr "Twilio signe chaque requête webhook. Appliquer refuse toute requête dont la signature n'est pas vérifiée, et c'est la valeur par défaut. Observer la traite et la consigne dans l'Error Log, pour repérer une URL de webhook erronée à l'aide d'un appel réel."
 
-#. Label of a Select field in DocType 'TP Call Log'
-#. Label of a Select field in DocType 'TP Conference Participant'
+#. Label of the type (Select) field in DocType 'TP Call Log'
+#. Label of the participant_type (Select) field in DocType 'TP Conference
+#. Participant'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:113
 #: telephony/ftelephony/doctype/tp_conference_participant/tp_conference_participant.json:33
 msgid "Type"
@@ -1408,7 +1444,8 @@ msgstr "Requête non autorisée"
 msgid "Undelivered"
 msgstr "Non distribué"
 
-#. Label of a Check field in DocType 'TP Phone Number Config'
+#. Label of the use_business_hours (Check) field in DocType 'TP Phone Number
+#. Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:128
 msgid "Use Business Hours"
 msgstr "Utiliser les heures d'ouverture"
@@ -1420,19 +1457,19 @@ msgstr "Utiliser les heures d'ouverture"
 msgid "Use {otp} and {expiry_minutes} as placeholders. Used for both SMS and Email."
 msgstr "Utilisez {otp} et {expiry_minutes} comme espaces réservés. Utilisé pour les SMS et les e-mails."
 
-#. Label of a Link field in DocType 'TP Conference Participant'
-#. Label of a Link field in DocType 'TP Telephony Agent'
+#. Label of the user (Link) field in DocType 'TP Conference Participant'
+#. Label of the user (Link) field in DocType 'TP Telephony Agent'
 #: telephony/ftelephony/doctype/tp_conference_participant/tp_conference_participant.json:44
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:34
 msgid "User"
 msgstr "Utilisateur"
 
-#. Label of a Data field in DocType 'TP Telephony Agent'
+#. Label of the user_name (Data) field in DocType 'TP Telephony Agent'
 #: telephony/ftelephony/doctype/tp_telephony_agent/tp_telephony_agent.json:45
 msgid "User Name"
 msgstr "Nom d'utilisateur"
 
-#. Label of a Datetime field in DocType 'TP OTP'
+#. Label of the verified_at (Datetime) field in DocType 'TP OTP'
 #: telephony/ftelephony/doctype/tp_otp/tp_otp.json:95
 msgid "Verified At"
 msgstr "Vérifié le"
@@ -1441,19 +1478,22 @@ msgstr "Vérifié le"
 #. Config'
 #. Option for the 'Outside Hours Action' (Select) field in DocType 'TP Phone
 #. Number Config'
-#. Label of a Section Break field in DocType 'TP Phone Number Config'
+#. Label of the section_break_voicemail (Section Break) field in DocType 'TP
+#. Phone Number Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:104
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:143
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:159
 msgid "Voicemail"
 msgstr "Messagerie vocale"
 
-#. Label of a Check field in DocType 'TP Phone Number Config'
+#. Label of the voicemail_enabled (Check) field in DocType 'TP Phone Number
+#. Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:165
 msgid "Voicemail Enabled"
 msgstr "Messagerie vocale activée"
 
-#. Label of a Small Text field in DocType 'TP Phone Number Config'
+#. Label of the voicemail_greeting (Small Text) field in DocType 'TP Phone
+#. Number Config'
 #: telephony/ftelephony/doctype/tp_phone_number_config/tp_phone_number_config.json:171
 msgid "Voicemail Greeting"
 msgstr "Message d'accueil"
@@ -1462,12 +1502,14 @@ msgstr "Message d'accueil"
 msgid "We are currently closed. Please call back during business hours."
 msgstr "Nous sommes actuellement fermés. Veuillez rappeler pendant nos heures d'ouverture."
 
-#. Label of a Select field in DocType 'TP Twilio Settings'
+#. Label of the webhook_signature_check (Select) field in DocType 'TP Twilio
+#. Settings'
 #: telephony/ftelephony/doctype/tp_twilio_settings/tp_twilio_settings.json:56
 msgid "Webhook Signature Check"
 msgstr "Contrôle de la signature des webhooks"
 
-#. Label of a Password field in DocType 'TP Exotel Settings'
+#. Label of the webhook_verify_token (Password) field in DocType 'TP Exotel
+#. Settings'
 #: telephony/ftelephony/doctype/tp_exotel_settings/tp_exotel_settings.json:66
 msgid "Webhook Verify Token"
 msgstr "Jeton de vérification du webhook"
@@ -1477,7 +1519,7 @@ msgstr "Jeton de vérification du webhook"
 msgid "Wednesday"
 msgstr "Mercredi"
 
-#. Label of a Text field in DocType 'TP Call Log'
+#. Label of the nora_transcript (Text) field in DocType 'TP Call Log'
 #: telephony/ftelephony/doctype/tp_call_log/tp_call_log.json:192
 msgid "What Was Said"
 msgstr "Transcription de l'appel"
